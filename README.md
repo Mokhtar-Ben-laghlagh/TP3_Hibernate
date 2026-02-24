@@ -44,37 +44,6 @@ src/
 pom.xml
 ```
 
----
-
-## 🧩 Modèle de données
-
-```
-┌─────────────────────┐          ┌─────────────────────┐
-│     Utilisateur     │          │        Salle        │
-├─────────────────────┤          ├─────────────────────┤
-│ id       BIGINT  PK │          │ id       BIGINT  PK │
-│ nom      VARCHAR    │          │ nom      VARCHAR    │
-│ prenom   VARCHAR    │          │ capacite INTEGER    │
-│ email    VARCHAR    │          │description VARCHAR  │
-└────────┬────────────┘          └──────┬──────────────┘
-         │                              │
-         │        reservations          │
-         │  ┌─────────────────────┐     │
-         └──│ utilisateur_id  FK  │     │
-            │ salle_id        FK  │─────┘
-            │ date_debut          │
-            │ date_fin            │
-            │ motif               │
-            └─────────────────────┘
-
-┌─────────────────────┐    salle_equipement    ┌─────────────────────┐
-│        Salle        │◄──────────────────────►│     Equipement      │
-│                     │   salle_id             │                     │
-│                     │   equipement_id        │ id       BIGINT  PK │
-└─────────────────────┘                        │ nom      VARCHAR    │
-                                               │description VARCHAR  │
-                                               └─────────────────────┘
-```
 
 ---
 
